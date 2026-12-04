@@ -28,6 +28,20 @@ public class VehiculeLuxe extends Voiture {
         return chauffeurInclus;
     }
 
+    @Override
+    public double calculerTarifLocation(int nbJours) {
+        double montant = super.calculerTarifLocation(nbJours) * 1.5;
+        if (chauffeurInclus) {
+            montant += 80 * nbJours;
+        }
+        return montant;
+    }
+
+    @Override
+    public String getCategorie() {
+        return "VehiculeLuxe";
+    }
+
     public void setChauffeurInclus(boolean chauffeurInclus) {
         this.chauffeurInclus = chauffeurInclus;
     }
