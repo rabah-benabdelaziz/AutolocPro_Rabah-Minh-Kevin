@@ -11,6 +11,16 @@ public class Utilitaire extends Vehicule {
         System.out.println("Constructeur par défaut de Utilitaire appelé");
     }
 
+    @Override
+    public double calculerTarifLocation(int nbJours) {
+        return 0;
+    }
+
+    @Override
+    public String getCategorie() {
+        return "";
+    }
+
     public Utilitaire(String immat, String marque, String modele, double tarif,
                       double volume, double capacite) {
         super(immat, marque, modele, tarif);

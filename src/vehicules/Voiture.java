@@ -11,6 +11,17 @@ public class Voiture extends Vehicule {
         boiteAutomatique = false;
         System.out.println("Constructeur par défaut de Voiture appelé");
     }
+
+    @Override
+    public double calculerTarifLocation(int nbJours) {
+        return 0;
+    }
+
+    @Override
+    public String getCategorie() {
+        return "";
+    }
+
     public Voiture(String immat, String marque, String modele, double tarif,int places, String carburant, boolean auto) {
         super(immat,marque,modele,tarif);
         this.nombrePlaces=places;

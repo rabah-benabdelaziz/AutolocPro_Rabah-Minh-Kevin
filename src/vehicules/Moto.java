@@ -9,6 +9,16 @@ public class Moto extends Vehicule {
         System.out.println("Constructeur par défaut de Moto appelé");
     }
 
+    @Override
+    public double calculerTarifLocation(int nbJours) {
+        return 0;
+    }
+
+    @Override
+    public String getCategorie() {
+        return "";
+    }
+
     public Moto(String immat, String marque, String modele, double tarif, int cylindree) {
         super(immat, marque, modele, tarif);
         this.cylindree = cylindree;
