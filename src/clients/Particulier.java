@@ -17,10 +17,12 @@ public class Particulier extends Client {
     }
 
     public boolean isEstAssurePlusUnAn() {
+
         return estAssurePlusUnAn;
     }
 
     public void setEstAssurePlusUnAn(boolean estAssurePlusUnAn) {
+
         this.estAssurePlusUnAn = estAssurePlusUnAn;
     }
 
@@ -31,7 +33,6 @@ public class Particulier extends Client {
 
     @Override
     public String toString() {
-        return super.toString() + " - Particulier - assuré depuis plus d'un an : "
-                + (estAssurePlusUnAn ? "oui" : "non");
+        return super.toString() + " - Particulier - assuré depuis plus d'un an : " + (estAssurePlusUnAn ? "oui" : "non");
     }
 }

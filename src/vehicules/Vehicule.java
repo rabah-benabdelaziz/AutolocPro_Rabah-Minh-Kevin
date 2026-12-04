@@ -120,6 +120,7 @@ public class Vehicule {
                 + ", tarif=" + tarifJournalier
                 + ", disponible=" + disponible + "}");
     }
+
     @Override
     public String toString() {
         return String.format("[%s] %s %s - %d km - %.2f %s/jour - %s",

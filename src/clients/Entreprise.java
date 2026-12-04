@@ -11,8 +11,7 @@ public class Entreprise extends Client {
         System.out.println("Constructeur par défaut de Entreprise appelé");
     }
 
-    public Entreprise(String nom, String prenom, String numeroPermis, String telephone,
-                      int anneeNaissance, String raisonSociale, String siret) {
+    public Entreprise(String nom, String prenom, String numeroPermis, String telephone, int anneeNaissance, String raisonSociale, String siret) {
         super(nom, prenom, numeroPermis, telephone, anneeNaissance);
         this.raisonSociale = raisonSociale;
         this.siret = siret;
@@ -20,24 +19,29 @@ public class Entreprise extends Client {
     }
 
     public String getRaisonSociale() {
+
         return raisonSociale;
     }
 
     public void setRaisonSociale(String raisonSociale) {
+
         this.raisonSociale = raisonSociale;
     }
 
     public String getSiret() {
+
         return siret;
     }
 
     @Override
     public double calculerRemise() {
+
         return 0.10;
     }
 
     @Override
     public String toString() {
+
         return super.toString() + " - Entreprise " + raisonSociale + " (SIRET " + siret + ")";
     }
 }
