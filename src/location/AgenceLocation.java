@@ -1,7 +1,13 @@
 package location;
 
 import clients.Client;
+import interfaces.Maintenable;
+import vehicules.EtatVehicule;
+import vehicules.Moto;
+import vehicules.Utilitaire;
 import vehicules.Vehicule;
+import vehicules.VehiculeLuxe;
+import vehicules.Voiture;
 
 public class AgenceLocation {
     private Vehicule[] flotte;
@@ -164,5 +170,128 @@ public class AgenceLocation {
         if (compteur == 0) {
             System.out.println("Aucun contrat pour ce client");
         }
+    }
+
+    public void afficherVehiculesAEntretenir() {
+        System.out.println("Véhicules à entretenir");
+        int compteur = 0;
+        for (int i = 0; i < nbVehicules; i++) {
+            if (flotte[i] instanceof Maintenable) {
+                Maintenable m = (Maintenable) flotte[i];
+                if (m.necessiteEntretien()) {
+                    System.out.println(flotte[i]);
+                    compteur++;
+                }
+            }
+        }
+        if (compteur == 0) {
+            System.out.println("Aucun véhicule à entretenir");
+        }
+    }
+
+    public boolean effectuerEntretien(String immat) {
+        Vehicule v = rechercherParImmatriculation(immat);
+        if (v == null) {
+            System.out.println("Erreur : aucun véhicule avec l'immatriculation " + immat);
+            return false;
+        }
+        if (!(v instanceof Maintenable)) {
+            System.out.println("Erreur : le véhicule " + immat + " (" + v.getCategorie() + ") n'est pas entretenable");
+            return false;
+        }
+        if (v.getEtat() == EtatVehicule.LOUE) {
+            System.out.println("Erreur : le véhicule " + immat + " est loué, entretien impossible");
+            return false;
+        }
+        Maintenable m = (Maintenable) v;
+        m.effectuerEntretien();
+        System.out.println("Entretien effectué pour " + immat);
+        return true;
+    }
+
+    public void compterVehiculesParCategorie() {
+        int nbVoitures = 0;
+        int nbLuxe = 0;
+        int nbMotos = 0;
+        int nbUtilitaires = 0;
+        for (int i = 0; i < nbVehicules; i++) {
+            if (flotte[i] instanceof VehiculeLuxe) {
+                nbLuxe++;
+            } else if (flotte[i] instanceof Voiture) {
+                nbVoitures++;
+            } else if (flotte[i] instanceof Moto) {
+                nbMotos++;
+            } else if (flotte[i] instanceof Utilitaire) {
+                nbUtilitaires++;
+            }
+        }
+        System.out.println("Nombre de véhicules par catégorie");
+        System.out.println("Voitures : " + nbVoitures);
+        System.out.println("Véhicules de luxe : " + nbLuxe);
+        System.out.println("Motos : " + nbMotos);
+        System.out.println("Utilitaires : " + nbUtilitaires);
+    }
+
+    public void afficherCatalogueParCategorie() {
+        System.out.println("Catalogue par catégorie");
+        if (nbVehicules == 0) {
+            System.out.println("Aucun véhicule");
+            return;
+        }
+        String[] categories = new String[nbVehicules];
+        int nbCategories = 0;
+        for (int i = 0; i < nbVehicules; i++) {
+            String categorie = flotte[i].getCategorie();
+            boolean dejaVue = false;
+            for (int j = 0; j < nbCategories; j++) {
+                if (categories[j].equals(categorie)) {
+                    dejaVue = true;
+                }
+            }
+            if (!dejaVue) {
+                categories[nbCategories] = categorie;
+                nbCategories++;
+            }
+        }
+        for (int j = 0; j < nbCategories; j++) {
+            System.out.println("--- " + categories[j] + " ---");
+            for (int i = 0; i < nbVehicules; i++) {
+                if (flotte[i].getCategorie().equals(categories[j])) {
+                    System.out.println(flotte[i]);
+                }
+            }
+        }
+    }
+
+    public void afficherStatistiques() {
+        double chiffreAffaires = 0.0;
+        int nbClotures = 0;
+        for (int i = 0; i < nbContrats; i++) {
+            if (contrats[i].isCloture()) {
+                chiffreAffaires += contrats[i].calculerMontantTotal();
+                nbClotures++;
+            }
+        }
+        int nbLoues = 0;
+        int nbAReviser = 0;
+        for (int i = 0; i < nbVehicules; i++) {
+            if (flotte[i].getEtat() == EtatVehicule.LOUE) {
+                nbLoues++;
+            }
+            if (flotte[i] instanceof Maintenable && ((Maintenable) flotte[i]).necessiteEntretien()) {
+                nbAReviser++;
+            }
+        }
+        double tauxOccupation = 0.0;
+        if (nbVehicules > 0) {
+            tauxOccupation = (double) nbLoues / nbVehicules * 100;
+        }
+        System.out.println("Statistiques de l'agence");
+        System.out.println("Véhicules : " + nbVehicules + " | Clients : " + nbClients + " | Contrats : " + nbContrats);
+        System.out.printf("Chiffre d'affaires (%d contrat(s) clôturé(s)) : %.2f %s%n",
+                nbClotures, chiffreAffaires, Vehicule.DEVISE);
+        System.out.printf("Taux d'occupation : %.1f %% (%d loué(s) sur %d)%n",
+                tauxOccupation, nbLoues, nbVehicules);
+        System.out.println("Véhicules à réviser : " + nbAReviser);
     }
 }
