@@ -1,6 +1,6 @@
 package vehicules;
 
-public class Vehicule {
+public abstract class Vehicule {
     public static final String DEVISE = "EUR";
     private static int compteurVehicules = 0;
     protected String immatriculation;
@@ -8,7 +8,7 @@ public class Vehicule {
     protected String modele;
     protected int kilometrage;
     protected double tarifJournalier;
-    protected boolean disponible;
+    protected EtatVehicule etat;
 
     public static int getCompteurVehicules() {
         return compteurVehicules;
@@ -34,11 +34,15 @@ public class Vehicule {
     }
 
     public boolean isDisponible() {
-        return disponible;
+        return etat == EtatVehicule.DISPONIBLE;
     }
 
-    public void setDisponible(boolean disponible) {
-        this.disponible = disponible;
+    public EtatVehicule getEtat() {
+        return etat;
+    }
+
+    public void setEtat(EtatVehicule etat) {
+        this.etat = etat;
     }
 
     public void setTarifJournalier(double tarifJournalier) {
@@ -58,6 +62,7 @@ public class Vehicule {
     }
 
     public void setModele(String modele) {
+
         this.modele = modele;
     }
 
@@ -71,7 +76,7 @@ public class Vehicule {
         modele = "N/A";
         kilometrage = 0;
         tarifJournalier= 0.0;
-        disponible=true;
+        etat = EtatVehicule.DISPONIBLE;
         compteurVehicules++;
         System.out.println("Constructeur par défaut appelé");
     }
@@ -81,7 +86,7 @@ public class Vehicule {
         this.modele=modele;
         setTarifJournalier(tarifJournalier);
         this.kilometrage = 0;
-        this.disponible = true;
+        etat = EtatVehicule.DISPONIBLE;
         compteurVehicules++;
         System.out.println("Constructeur d'initialisation appelé");
     }
@@ -95,16 +100,22 @@ public class Vehicule {
             modele = "N/A";
             kilometrage = 0;
             tarifJournalier = 0.0;
-            disponible = true;
+            etat = EtatVehicule.DISPONIBLE;
         } else {
             immatriculation = v.immatriculation;
             marque = v.marque;
             modele = v.modele;
             kilometrage = v.kilometrage;
             tarifJournalier = v.tarifJournalier;
-            disponible = v.disponible;
+            etat = v.etat;
         }
     }
+    public abstract double calculerTarifLocation(int nbJours);
+    public abstract String getCategorie();
+    protected void journaliser(String action) {
+        System.out.println("[LOG] " + getCategorie() + " " + immatriculation + " : " + action);
+    }
+
     public void rouler(int km) {
         if (km < 0) {
             System.out.println("Erreur : distance négative refusée (" + km + ")");
@@ -118,14 +129,12 @@ public class Vehicule {
                 + "', modele='" + modele
                 + "', km=" + kilometrage
                 + ", tarif=" + tarifJournalier
-                + ", disponible=" + disponible + "}");
+                + ", etat=" + etat + "}");
     }
 
     @Override
     public String toString() {
-        return String.format("[%s] %s %s - %d km - %.2f %s/jour - %s",
-                immatriculation, marque, modele, kilometrage, tarifJournalier, DEVISE,
-                disponible ? "DISPONIBLE" : "INDISPONIBLE");
+        return String.format("[%s] %s %s - %d km - %.2f %s/jour - %s", immatriculation, marque, modele, kilometrage, tarifJournalier, DEVISE,etat);
     }
 
     @Override
