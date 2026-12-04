@@ -1,6 +1,10 @@
 package vehicules;
 
-public abstract class Vehicule {
+import clients.Client;
+import interfaces.Assurable;
+import interfaces.Reservable;
+
+public abstract class Vehicule implements Assurable, Reservable {
     public static final String DEVISE = "EUR";
     private static int compteurVehicules = 0;
     protected String immatriculation;
@@ -9,6 +13,8 @@ public abstract class Vehicule {
     protected int kilometrage;
     protected double tarifJournalier;
     protected EtatVehicule etat;
+    private double franchise;
+    private boolean assure;
 
     public static int getCompteurVehicules() {
         return compteurVehicules;
@@ -78,6 +84,8 @@ public abstract class Vehicule {
         tarifJournalier= 0.0;
         etat = EtatVehicule.DISPONIBLE;
         compteurVehicules++;
+        franchise=0.0;
+        assure=false;
         System.out.println("Constructeur par défaut appelé");
     }
     public Vehicule(String immatriculation, String marque,String modele, double tarifJournalier){
@@ -87,10 +95,12 @@ public abstract class Vehicule {
         setTarifJournalier(tarifJournalier);
         this.kilometrage = 0;
         etat = EtatVehicule.DISPONIBLE;
+        franchise = 0.0;
+        assure = false;
         compteurVehicules++;
         System.out.println("Constructeur d'initialisation appelé");
     }
-    public Vehicule(Vehicule v) {
+    protected Vehicule(Vehicule v) {
         compteurVehicules++;
         System.out.println("Constructeur de copie appelé");
         if (v == null) {
@@ -101,6 +111,8 @@ public abstract class Vehicule {
             kilometrage = 0;
             tarifJournalier = 0.0;
             etat = EtatVehicule.DISPONIBLE;
+            franchise = 0.0;
+            assure = false;
         } else {
             immatriculation = v.immatriculation;
             marque = v.marque;
@@ -108,12 +120,56 @@ public abstract class Vehicule {
             kilometrage = v.kilometrage;
             tarifJournalier = v.tarifJournalier;
             etat = v.etat;
+            franchise = v.franchise;
+            assure = v.assure;
         }
     }
     public abstract double calculerTarifLocation(int nbJours);
     public abstract String getCategorie();
     protected void journaliser(String action) {
         System.out.println("[LOG] " + getCategorie() + " " + immatriculation + " : " + action);
+    }
+
+    @Override
+    public double calculerPrimeAssurance() {
+        return TAUX_BASE_ASSURANCE * tarifJournalier;
+    }
+
+    @Override
+    public boolean estAssure() {
+        return assure;
+    }
+
+    @Override
+    public void souscrireAssurance(double montantFranchise) {
+        franchise = montantFranchise;
+        assure = true;
+        journaliser("assurance souscrite (franchise " + montantFranchise + " " + DEVISE + ")");
+    }
+
+    public double getFranchise() {
+        return franchise;
+    }
+
+    @Override
+    public boolean estDisponiblePourReservation() {
+        return etat == EtatVehicule.DISPONIBLE;
+    }
+
+    @Override
+    public void reserver(Client client, int dureeJours) {
+        if (!estDisponiblePourReservation()) {
+            System.out.println("Erreur : le véhicule " + immatriculation + " n'est pas disponible (" + etat + ")");
+            return;
+        }
+        etat = EtatVehicule.LOUE;
+        journaliser("réservé par " + client.getNom() + " " + client.getPrenom() + " pour " + dureeJours + " jour(s)");
+    }
+
+    @Override
+    public void libererReservation() {
+        etat = EtatVehicule.DISPONIBLE;
+        journaliser("réservation libérée");
     }
 
     public void rouler(int km) {
