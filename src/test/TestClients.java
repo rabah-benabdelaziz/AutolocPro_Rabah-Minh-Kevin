@@ -18,7 +18,7 @@ public class TestClients {
                 + ", né en " + c2.getAnneeNaissance());
         System.out.println("Âge : " + c2.calculerAge(2026) + " ans");
 
-        System.out.println("-------------------------------------------------------------");
+        System.out.println("--------------------------------------------------------------------------------------------------------------------------");
         System.out.println("ETAPE 2");
         Client c3 = new Client("Martin", "Sophie", "PERM-99999", "0698765432", 1990);
         Client c4 = new Client("Martin", "Sophie", "PERM-99999", "0600000000", 1990);
@@ -29,7 +29,7 @@ public class TestClients {
         System.out.println("c1.equals(c3) : " + c1.equals(c3));
         System.out.println("Nombre de clients créés : " + Client.getCompteurClients());
 
-        System.out.println("-------------------------------------------------------------");
+        System.out.println("--------------------------------------------------------------------------------------------------------------------------");
         System.out.println("ETAPE 3");
         Client[] clients = {
                 new Client("Durand", "Paul", "PERM-11111", "0611111111", 1985),
