@@ -1,7 +1,11 @@
 package test;
 
 import java.util.Scanner;
+import vehicules.Moto;
+import vehicules.Utilitaire;
 import vehicules.Vehicule;
+import vehicules.VehiculeLuxe;
+import vehicules.Voiture;
 
 public class TestVehicules {
     public static void main(String[] args) {
@@ -51,6 +55,27 @@ public class TestVehicules {
 
         System.out.println("Nombre de véhicules créés : " + Vehicule.getCompteurVehicules());
         System.out.println("Devise : " + Vehicule.DEVISE);
+
+        System.out.println("-------------------------------------------------------------");
+        System.out.println("ETAPE 3");
+        Vehicule[] flotte = {
+                new Voiture("AA-111-BB", "Peugeot", "308", 45.0, 5, "Essence", false),
+                new Moto("AA-222-BB", "Yamaha", "MT-07", 30.0, 689),
+                new Utilitaire("AA-333-BB", "Renault", "Master", 60.0, 12.0, 1200),
+                new VehiculeLuxe("AA-444-BB", "Mercedes", "Classe S", 250.0, 4, "Essence", true,
+                        true, new String[]{"WiFi", "Bar"})
+        };
+        for (Vehicule v : flotte) {
+            System.out.println(v);
+            if (v instanceof Moto) {
+                Moto m = (Moto) v;
+                System.out.println("Permis A2/A requis : " + m.necessitePermisA2OuA());
+            }
+            if (v instanceof Utilitaire) {
+                Utilitaire u = (Utilitaire) v;
+                System.out.println("Peut transporter 1000 kg : " + u.peutTransporter(1000));
+            }
+        }
 
         sc.close();
 

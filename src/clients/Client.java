@@ -92,6 +92,11 @@ public class Client {
     public int calculerAge(int anneCourante){
         return anneCourante-anneeNaissance;
     }
+
+    public double calculerRemise() {
+        return 0.0;
+    }
+
     @Override
     public String toString() {
         return "Client{nom='" + nom + "', prenom='" + prenom
